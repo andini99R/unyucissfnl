@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Unyu Photobooth</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://apis.google.com/js/api.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<!-- TAHAP AWAL INFO -->
+<div id="stageInfo" class="stage-info" style="display: none;">
+  <span>📷 Tahap: <span id="stageName">Mulai</span></span>
+</div>
+
+<!-- PAGE 1: START -->
+<section id="start" class="page active">
+  <!-- Video Background -->
+  <video id="bgVideo" class="bg-video" autoplay loop muted playsinline>
+    <source src="baground.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+  
+  <div class="start-content">
+    <!-- Judul Utama -->
+    <div class="title-container">
+      <h1 class="main-title">
+        <span class="title-emoji">✨</span>
+        UNYU
+        <span class="title-emoji">✨</span>
+        <span class="title-accent">PHOTOBOOTH</span>
+        
+      </h1>
+    </div>
+    
+    <!-- Subtitle -->
+    <p class="subtitle">Abadikan momen terindahmu</p>
+    
+    
+    <!-- Start Button -->
+    <button id="startBtn" class="start-btn">
+      <span class="btn-icon">🎀</span>
+      MULAI FOTO
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 2: CHOOSE COUNT -->
+<section id="chooseCount" class="page">
+  <h2>✨ Pilih Jumlah Foto ✨</h2>
+  <p class="subtitle">Siapkan pose terbaikmu!</p>
+  
+  <div id="photoCountGrid" class="photo-count-grid"></div>
+</section>
+
+<!-- PAGE 3: CHOOSE LAYOUT (REMOVED - Now auto-selected) -->
+
+<!-- PAGE 4: CAMERA -->
+<section id="camera" class="page">
+  <div class="camera-container">
+    <div class="slot-indicator" id="slotIndicator">Slot 1 dari 6</div>
+    <div class="video-wrapper">
+      <video id="video" autoplay playsinline muted></video>
+    </div>
+    <button id="captureBtn" class="capture-btn">📸 Ambil Foto</button>
+  </div>
+</section>
+
+<!-- PAGE 4: PREVIEW & RETAKE -->
+<section id="preview" class="page">
+  <h2>Preview Foto</h2>
+  
+  <div class="preview-layout">
+    <!-- LEFT SIDEBAR: Photo Slots -->
+    <div class="preview-sidebar">
+      <h3>📷 Foto Tersimpan</h3>
+      <div id="previewPhotos" class="preview-slots-sidebar"></div>
+      
+      <!-- Individual Download Buttons -->
+      <div class="sidebar-buttons">
+        <!-- Tombol unduh dipindah ke akhir -->
+      </div>
+      
+      <!-- GIF Status -->
+      <!-- Dipindah ke akhir -->
+    </div>
+    
+    <!-- CENTER: Large Live Preview -->
+    <div class="live-preview-main">
+      <div class="live-preview-card">
+        <h3>✨ Live Preview</h3>
+        <canvas id="livePreviewCanvas"></canvas>
+        <div class="preview-info">
+          <p>Klik tombol di samping untuk menyimpan foto</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- RIGHT: Action Buttons -->
+    <div class="preview-actions-sidebar">
+      <button id="doneBtn" class="action-btn done">
+        ✓ Lanjut ke Background
+      </button>
+      <button id="resetPreviewBtn" class="action-btn reset">
+        🔄 Ulangi Semua
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5: CHOOSE BACKGROUND -->
+<section id="chooseBackground" class="page">
+  <h2>Pilih Background</h2>
+  
+  <div class="background-selection-layout">
+    <!-- LEFT: Background/Template Grid -->
+    <div class="background-grid-section">
+      <h3 style="margin-bottom: 15px; text-align: center;">Pilih Background</h3>
+      <div id="backgroundGrid" class="background-grid"></div>
+    </div>
+    
+    <!-- RIGHT: Live Preview -->
+    <div class="preview-section">
+      <h3 style="margin-bottom: 15px; text-align: center;">Preview Hasil</h3>
+      <canvas id="backgroundPreviewCanvas"></canvas>
+      <div class="background-actions">
+        <button id="backBtn" class="back-btn">← Kembali</button>
+        <button id="finishBtn" class="done-btn">✓ Simpan</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 6: RESULT & DOWNLOAD -->
+<section id="result" class="page">
+  <h2>Hasil Photobooth</h2>
+  <canvas id="canvas"></canvas>
+
+  <div class="result-buttons">
+    <button id="downloadAllBtn" class="download-btn">📥 Unduh Semua</button>
+    <button id="saveToDriveBtn" class="save-btn">☁️ Simpan ke Drive</button>
+    <button id="saveToFolderBtn" class="save-btn">💾 Simpan ke Folder</button>
+    <button id="resetBtn" class="reset-btn">Reset</button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

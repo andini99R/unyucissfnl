@@ -1,0 +1,1 @@
+- [x] Step 1: Code edits complete (driveEnabled=true, toasts/loading).&#10;- [x] Step 2: Button functional, test shows OAuth error "Access blocked" → Google Console config.&#10;- [ ] Step 3: Update Google Console: Authorized origins add `http://localhost:8000`, `http://127.0.0.1:8000`, publish app.&#10;&#10;Real creds recommended for production.
